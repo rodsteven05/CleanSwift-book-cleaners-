@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="160" y1="100" x2="1480" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B0900"/>
+      <stop offset="0.22" stop-color="#2D1C00"/>
+      <stop offset="0.5" stop-color="#D99D12"/>
+      <stop offset="0.78" stop-color="#F5C827"/>
+      <stop offset="1" stop-color="#E1A007"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.7"/>
+      <stop offset="0.32" stop-color="#000000" stop-opacity="0.14"/>
+      <stop offset="0.75" stop-color="#000000" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="phoneMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1EEE9"/>
+      <stop offset="0.28" stop-color="#8E8880"/>
+      <stop offset="0.56" stop-color="#F5F1EA"/>
+      <stop offset="1" stop-color="#665E57"/>
+    </linearGradient>
+    <linearGradient id="screenDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B1845"/>
+      <stop offset="1" stop-color="#10102B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#48E6FF"/>
+      <stop offset="1" stop-color="#1BCED8"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F7EFD2"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+    <filter id="soft" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
+
+  <ellipse cx="1220" cy="790" rx="350" ry="120" fill="#000000" fill-opacity="0.16"/>
+  <ellipse cx="500" cy="820" rx="300" ry="100" fill="#000000" fill-opacity="0.18"/>
+
+  <!-- Left phone -->
+  <g transform="translate(250 122) rotate(10 240 410)" filter="url(#shadow)">
+    <rect x="22" y="0" width="336" height="820" rx="58" fill="url(#phoneMetal)"/>
+    <rect x="34" y="12" width="312" height="796" rx="48" fill="#060606"/>
+    <rect x="48" y="28" width="284" height="764" rx="40" fill="url(#screenDark)"/>
+    <rect x="68" y="56" width="244" height="708" rx="30" fill="#151537"/>
+
+    <rect x="108" y="82" width="126" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.96"/>
+    <circle cx="86" cy="94" r="8" fill="#FFFFFF"/>
+    <path d="M270 92h16M278 84v16" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Service card -->
+    <rect x="96" y="188" width="206" height="246" rx="20" fill="#EAF3FF"/>
+    <rect x="102" y="194" width="194" height="234" rx="16" fill="#DCE7F6"/>
+    <rect x="102" y="194" width="194" height="234" rx="16" fill="url(#accent)" fill-opacity="0.06"/>
+    <rect x="116" y="214" width="68" height="76" rx="12" fill="#D7E3F2"/>
+    <rect x="124" y="198" width="50" height="24" rx="12" fill="#8FB5D8"/>
+    <rect x="156" y="288" width="54" height="84" rx="14" fill="#2D2C4E"/>
+    <rect x="174" y="288" width="18" height="56" rx="9" fill="#F0C74B"/>
+    <rect x="120" y="310" width="36" height="48" rx="10" fill="#F5E3B1"/>
+    <rect x="216" y="214" width="56" height="124" rx="10" fill="#B7D2A1"/>
+    <rect x="216" y="214" width="56" height="124" rx="10" fill="#FFFFFF" fill-opacity="0.08"/>
+
+    <rect x="108" y="486" width="176" height="74" rx="18" fill="url(#card)"/>
+    <text x="122" y="520" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">Home Cleaning</text>
+    <text x="122" y="546" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Standard Package</text>
+    <rect x="250" y="504" width="36" height="34" rx="12" fill="#111827"/>
+    <text x="268" y="527" text-anchor="middle" fill="#FACC15" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800">★</text>
+    <text x="286" y="527" text-anchor="start" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">4.8</text>
+
+    <rect x="100" y="586" width="200" height="184" rx="18" fill="#17173A" fill-opacity="0.96" stroke="#2F2F57" stroke-width="1.5"/>
+    <text x="118" y="622" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">Book Your Service</text>
+    <rect x="118" y="642" width="164" height="30" rx="12" fill="#2B2A5E"/>
+    <text x="132" y="661" fill="#A5B4FC" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">Select Date</text>
+    <text x="132" y="683" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">May 20, 2024</text>
+    <rect x="118" y="684" width="164" height="30" rx="12" fill="#2B2A5E"/>
+    <text x="132" y="703" fill="#A5B4FC" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">Select Time</text>
+    <text x="132" y="725" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">10:00 AM</text>
+    <rect x="118" y="742" width="164" height="30" rx="14" fill="#5B4BFF"/>
+    <text x="200" y="762" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Book Now</text>
+
+    <rect x="176" y="790" width="80" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.95"/>
+  </g>
+
+  <!-- Right phone -->
+  <g transform="translate(772 52) rotate(-8 260 420)" filter="url(#shadow)">
+    <rect x="22" y="0" width="336" height="820" rx="58" fill="url(#phoneMetal)"/>
+    <rect x="34" y="12" width="312" height="796" rx="48" fill="#060606"/>
+    <rect x="48" y="28" width="284" height="764" rx="40" fill="url(#screenDark)"/>
+    <rect x="68" y="56" width="244" height="708" rx="30" fill="#151537"/>
+
+    <rect x="106" y="82" width="120" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.96"/>
+    <circle cx="86" cy="94" r="8" fill="#FFFFFF"/>
+    <path d="M270 92h16M278 84v16M270 100h16" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Cleaner card -->
+    <rect x="108" y="132" width="192" height="234" rx="18" fill="#27214D"/>
+    <rect x="112" y="136" width="184" height="226" rx="14" fill="#C9D4E8"/>
+    <rect x="112" y="136" width="184" height="226" rx="14" fill="#FFFFFF" fill-opacity="0.06"/>
+    <rect x="130" y="150" width="148" height="52" rx="10" fill="#EDEFF4"/>
+    <rect x="180" y="150" width="14" height="170" rx="7" fill="#8B5E3C"/>
+    <rect x="162" y="160" width="18" height="38" rx="9" fill="#F1D1BB"/>
+    <rect x="188" y="160" width="18" height="38" rx="9" fill="#F1D1BB"/>
+    <rect x="170" y="194" width="36" height="94" rx="18" fill="#27324A"/>
+    <rect x="156" y="188" width="12" height="96" rx="6" fill="#F0C74B"/>
+    <rect x="210" y="188" width="12" height="96" rx="6" fill="#F0C74B"/>
+    <rect x="150" y="242" width="70" height="16" rx="8" fill="#5A6C8A"/>
+    <rect x="224" y="220" width="24" height="64" rx="12" fill="#F0C74B"/>
+    <rect x="248" y="232" width="24" height="56" rx="12" fill="#F0C74B"/>
+
+    <rect x="106" y="410" width="208" height="172" rx="20" fill="#18173F" stroke="#2F2F57" stroke-width="1.5"/>
+    <text x="122" y="450" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">Sparkling homes,</text>
+    <text x="122" y="478" fill="#F6D04D" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">happy lives.</text>
+    <text x="122" y="512" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500">Book trusted cleaners</text>
+    <text x="122" y="530" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500">in just a few taps.</text>
+
+    <rect x="118" y="554" width="184" height="38" rx="14" fill="#F8C740"/>
+    <text x="210" y="579" text-anchor="middle" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800">Book a Cleaning</text>
+    <rect x="118" y="604" width="184" height="38" rx="14" fill="#161437" stroke="#8C7FEA" stroke-width="1.3"/>
+    <text x="210" y="629" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600">My Bookings</text>
+
+    <text x="118" y="680" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">How It Works</text>
+    <text x="118" y="704" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">1. Choose a Service</text>
+    <text x="118" y="722" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">2. Pick a Time</text>
+    <text x="118" y="740" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">3. We Clean</text>
+
+    <rect x="123" y="786" width="78" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.95"/>
+  </g>
+
+  <!-- Floating overlay -->
+  <g transform="translate(746 392) rotate(2)" filter="url(#soft)">
+    <rect x="0" y="0" width="548" height="84" rx="14" fill="#FFF8E8" stroke="#F4E4B0"/>
+    <text x="18" y="49" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="28" font-style="italic">Alvara Regular</text>
+    <path d="M174 34l12 12 12-12" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="246" y="18" width="64" height="48" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="278" y="49" text-anchor="middle" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500">20</text>
+    <text x="214" y="49" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600">−</text>
+    <text x="320" y="49" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600">+</text>
+    <text x="382" y="49" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700">A</text>
+    <text x="438" y="49" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700">B</text>
+    <text x="496" y="49" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700">I</text>
+    <rect x="380" y="54" width="34" height="6" rx="3" fill="#7C3AED"/>
+    <rect x="414" y="54" width="34" height="6" rx="3" fill="#22C55E"/>
+    <rect x="448" y="54" width="34" height="6" rx="3" fill="#F59E0B"/>
+    <rect x="482" y="54" width="34" height="6" rx="3" fill="#EF4444"/>
+  </g>
+</svg>
