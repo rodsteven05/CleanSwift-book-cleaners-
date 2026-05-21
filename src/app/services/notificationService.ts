@@ -104,7 +104,7 @@ export function useCustomerNotifications(userId?: string | null) {
     let unsubscribe: Unsubscribe | undefined;
 
     try {
-      const notificationsRef = collection(db, "notifications", userId);
+      const notificationsRef = collection(db, "notifications", userId, "items");
       const notificationQuery = query(notificationsRef, orderBy("createdAt", "desc"), limit(50));
 
       unsubscribe = onSnapshot(
@@ -145,7 +145,7 @@ export function useCustomerNotifications(userId?: string | null) {
       return;
     }
 
-    const notificationRef = doc(db, "notifications", userId, notificationId);
+    const notificationRef = doc(db, "notifications", userId, "items", notificationId);
     await updateDoc(notificationRef, {
       isRead: true,
       updatedAt: serverTimestamp(),
@@ -164,7 +164,7 @@ export function useCustomerNotifications(userId?: string | null) {
         return;
       }
 
-        batch.update(doc(db, "notifications", userId, notification.id), {
+        batch.update(doc(db, "notifications", userId, "items", notification.id), {
         isRead: true,
         updatedAt: serverTimestamp(),
       });
@@ -175,7 +175,7 @@ export function useCustomerNotifications(userId?: string | null) {
 
   const deleteNotification = async (notificationId: string) => {
     if (!userId) return;
-    const notificationRef = doc(db, "notifications", userId, notificationId);
+    const notificationRef = doc(db, "notifications", userId, "items", notificationId);
     await deleteDoc(notificationRef);
   };
 
@@ -183,7 +183,7 @@ export function useCustomerNotifications(userId?: string | null) {
     if (!userId || notifications.length === 0) return;
     const batch = writeBatch(db);
     notifications.forEach((notification) => {
-      batch.delete(doc(db, "notifications", userId, notification.id));
+      batch.delete(doc(db, "notifications", userId, "items", notification.id));
     });
     await batch.commit();
   };

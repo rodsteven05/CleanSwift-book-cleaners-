@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
+import { doc, getFirestore, updateDoc, serverTimestamp } from "firebase/firestore";
 import { Shield, CheckCircle2, CreditCard, ChevronLeft, Lock } from "lucide-react";
+import { app } from "../../../firebase";
 
 const paymentMethods = [
   { id: "gcash", label: "GCash", icon: "💙", desc: "Pay with your GCash wallet" },
@@ -8,26 +10,53 @@ const paymentMethods = [
   { id: "cash", label: "Cash on Service", icon: "💵", desc: "Pay directly to cleaner" },
 ];
 
+const db = getFirestore(app);
+
 export function PaymentPage() {
   const [method, setMethod] = useState("gcash");
   const [cardNum, setCardNum] = useState("");
   const [expiry, setExpiry] = useState("");
   const [cvv, setCvv] = useState("");
-  const [gcashNum, setGcashNum] = useState("");
+  const [gcashRef, setGcashRef] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const { bookingId } = (location.state as { bookingId?: string } | null) ?? {};
 
   const formatCard = (val: string) => {
     const nums = val.replace(/\D/g, "").slice(0, 16);
     return nums.replace(/(.{4})/g, "$1 ").trim();
   };
 
-  const handlePay = () => {
+  const handlePay = async () => {
+    if (method === "gcash" && !gcashRef.trim()) {
+      setError("Please enter your GCash reference number.");
+      return;
+    }
+    if (method === "card") {
+      if (cardNum.replace(/\s/g, "").length < 16) { setError("Please enter a valid 16-digit card number."); return; }
+      if (expiry.length < 5) { setError("Please enter a valid expiry date (MM/YY)."); return; }
+      if (!cvv) { setError("Please enter the CVV."); return; }
+    }
+    setError("");
     setLoading(true);
-    setTimeout(() => {
+    try {
+      if (bookingId && !bookingId.startsWith("temp-")) {
+        await updateDoc(doc(db, "bookings", bookingId), {
+          paymentMethod: method,
+          paymentStatus: method === "cash" ? "pay_on_service" : "paid",
+          ...(method === "gcash" ? { gcashReference: gcashRef.trim() } : {}),
+          ...(method === "card" ? { cardLast4: cardNum.replace(/\s/g, "").slice(-4) } : {}),
+          updatedAt: serverTimestamp(),
+        });
+      }
+      navigate("/confirmation", { state: location.state });
+    } catch {
+      setError("Payment could not be saved. Please try again.");
+    } finally {
       setLoading(false);
-      navigate("/confirmation");
-    }, 2000);
+    }
   };
 
   return (
@@ -105,12 +134,12 @@ export function PaymentPage() {
         {/* GCash */}
         {method === "gcash" && (
           <div className="border-t border-gray-100 pt-5">
-            <label className="block text-gray-700 mb-2" style={{ fontSize: "0.875rem", fontWeight: 600 }}>GCash Number</label>
+            <label className="block text-gray-700 mb-2" style={{ fontSize: "0.875rem", fontWeight: 600 }}>GCash Reference Number</label>
             <input
-              type="tel"
-              placeholder="+63 9XX XXX XXXX"
-              value={gcashNum}
-              onChange={(e) => setGcashNum(e.target.value)}
+              type="text"
+              placeholder="Enter GCash reference number"
+              value={gcashRef}
+              onChange={(e) => setGcashRef(e.target.value)}
               className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-gray-50 mb-3"
               style={{ fontSize: "0.9rem" }}
             />
@@ -118,7 +147,7 @@ export function PaymentPage() {
               <span className="text-2xl">💙</span>
               <div>
                 <p className="text-blue-700" style={{ fontWeight: 600, fontSize: "0.875rem" }}>Pay with GCash</p>
-                <p className="text-blue-500" style={{ fontSize: "0.8rem" }}>You'll receive an OTP on your GCash app to confirm the payment.</p>
+                <p className="text-blue-500" style={{ fontSize: "0.8rem" }}>Send payment to our GCash number then enter your reference number above.</p>
               </div>
             </div>
           </div>
@@ -189,6 +218,12 @@ export function PaymentPage() {
           </div>
         )}
       </div>
+
+      {error && (
+        <div className="mb-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-red-600" style={{ fontSize: "0.875rem" }}>
+          {error}
+        </div>
+      )}
 
       {/* Security Note */}
       <div className="flex items-center gap-3 mb-6 px-2">

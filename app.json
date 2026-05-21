@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "c63b3c28-75f3-41b7-b560-75bfdfbbc27b"
+      }
+    },
+    "owner": "rodsteven",
+    "slug": "figmamy-make-file",
+    "android": {
+      "package": "com.rodsteven.figmamymakefile"
+    }
+  }
+}

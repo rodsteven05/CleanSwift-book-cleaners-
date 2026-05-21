@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router";
-import { arrayUnion, collection, doc, getDoc, getDocs, getFirestore, onSnapshot, updateDoc, type Unsubscribe } from "firebase/firestore";
+import { arrayUnion, collection, doc, getDoc, getDocs, getFirestore, onSnapshot, query, updateDoc, where, type Unsubscribe } from "firebase/firestore";
 import {
   CalendarCheck,
   Copy,
@@ -28,7 +28,7 @@ import { submitCleanerRating } from "../../services/bookingLifecycleService";
 
 const db = getFirestore(app);
 
-type BookingStatus = "pending" | "assigned" | "accepted" | "rejected" | "completed";
+type BookingStatus = "pending" | "assigned" | "accepted" | "en_route" | "rejected" | "cancelled" | "completed";
 
 type BookingRecord = {
   id: string;
@@ -75,15 +75,19 @@ const statusStyles: Record<BookingStatus, string> = {
   pending: "bg-amber-100 text-amber-700",
   assigned: "bg-sky-100 text-sky-700",
   accepted: "bg-green-100 text-green-700",
+  en_route: "bg-blue-100 text-blue-700",
   rejected: "bg-rose-100 text-rose-700",
+  cancelled: "bg-gray-100 text-gray-500",
   completed: "bg-violet-100 text-violet-700",
 };
 
 const statusLabels: Record<BookingStatus, string> = {
   pending: "Pending",
   assigned: "Assigned",
-  accepted: "Accepted",
+  accepted: "In Progress",
+  en_route: "Cleaner En Route",
   rejected: "Rejected",
+  cancelled: "Cancelled",
   completed: "Completed",
 };
 
@@ -188,7 +192,7 @@ export function DashboardPage() {
     let unsubscribe: Unsubscribe | undefined;
 
     try {
-      const bookingsQuery = collection(db, "bookings");
+      const bookingsQuery = query(collection(db, "bookings"), where("customerId", "==", user?.uid ?? ""));
       unsubscribe = onSnapshot(
         bookingsQuery,
         (snapshot) => {
@@ -349,17 +353,11 @@ export function DashboardPage() {
     setHoverRating(0);
   };
 
-  const visibleBookings = useMemo(() => {
-    if (!user) {
-      return bookings;
-    }
-
-    return bookings.filter((booking) => booking.customerEmail === user.email || booking.customerName === user.name);
-  }, [bookings, user]);
+  const visibleBookings = useMemo(() => bookings, [bookings]);
 
   const activeBookings = visibleBookings.filter((booking) => {
     const status = booking.status ?? "pending";
-    return status === "pending" || status === "assigned" || status === "accepted";
+    return status === "pending" || status === "assigned" || status === "accepted" || status === "en_route";
   });
 
   const completedBookings = visibleBookings.filter((booking) => (booking.status ?? "pending") === "completed");

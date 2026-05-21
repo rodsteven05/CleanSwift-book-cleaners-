@@ -16,11 +16,9 @@ const services = [
 ];
 
 const timeSlots = ["8:00 AM", "10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM"];
-const daysInMonth = Array.from({ length: 31 }, (_, i) => i + 1);
-const today = new Date().getDate();
 const stepLabels = ["Service", "Date & Time", "Address", "Review"];
-const monthName = "March";
-const year = 2026;
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 type AddressDetails = {
   fullAddress: string;
@@ -44,7 +42,7 @@ type CleanerRecord = {
   rating?: number;
 };
 
-function parseTimeSlot(dateDay: number, slot: string) {
+function parseTimeSlot(dateDay: number, slot: string, yr: number, monthIdx: number) {
   const [timePart, meridiem] = slot.split(" ");
   const [hourText, minuteText] = timePart.split(":");
   let hour = Number(hourText);
@@ -57,7 +55,7 @@ function parseTimeSlot(dateDay: number, slot: string) {
     hour = 0;
   }
 
-  return new Date(year, 2, dateDay, hour, minute, 0, 0);
+  return new Date(yr, monthIdx, dateDay, hour, minute, 0, 0);
 }
 
 function formatAddress(address: AddressDetails) {
@@ -67,6 +65,16 @@ function formatAddress(address: AddressDetails) {
 export function BookingPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
+
+  const now = new Date();
+  const year = now.getFullYear();
+  const monthIdx = now.getMonth();
+  const monthName = MONTH_NAMES[monthIdx];
+  const today = now.getDate();
+  const daysInMonth = Array.from(
+    { length: new Date(year, monthIdx + 1, 0).getDate() },
+    (_, i) => i + 1
+  );
 
   const [step, setStep] = useState(1);
   const [selectedService, setSelectedService] = useState("basic");
@@ -132,7 +140,7 @@ export function BookingPage() {
     setSubmitting(true);
     setError("");
 
-    const bookingDateTime = parseTimeSlot(selectedDate, selectedTime);
+    const bookingDateTime = parseTimeSlot(selectedDate, selectedTime, year, monthIdx);
     const locationAddress = addressSummary;
     const totalAmount = svc.price + 50 - (recurring ? Math.round(svc.price * 0.1) : 0);
     const firebaseUser = auth.currentUser;

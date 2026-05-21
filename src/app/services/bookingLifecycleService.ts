@@ -74,13 +74,9 @@ function resolveCleanerName(cleaner?: CleanerSummary | null) {
   return cleaner.fullName || cleaner.name || cleaner.email || "Cleaner";
 }
 
-function resolveCustomerNotificationsCollection(customerId: string) {
-  return `notifications/${customerId}`;
-}
-
-async function writeNotification(customerId: string, payload: NotificationPayload) {
+async function writeNotification(userId: string, payload: NotificationPayload) {
   const notificationId = `${payload.bookingId || "booking"}_${Date.now()}`;
-  await setDoc(doc(db, resolveCustomerNotificationsCollection(customerId), notificationId), {
+  await setDoc(doc(db, "notifications", userId, "items", notificationId), {
     ...payload,
     isRead: false,
     createdAt: serverTimestamp(),
@@ -201,11 +197,25 @@ export async function attachCleanerToBooking(bookingId: string, cleaner: Cleaner
 
 export async function markBookingCompleted(bookingId: string) {
   const bookingRef = doc(db, "bookings", bookingId);
+  const bookingSnap = await getDoc(bookingRef);
   await updateDoc(bookingRef, {
     status: "completed",
     completedAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
+  if (bookingSnap.exists()) {
+    const bookingData = bookingSnap.data() as BookingSummary;
+    const customerId = bookingData.customerId || "";
+    if (customerId) {
+      await writeNotification(customerId, {
+        title: "Cleaning Completed! ✅",
+        message: "Your cleaning session is done. Please rate your cleaner.",
+        type: "booking",
+        bookingId,
+        link: "/dashboard",
+      });
+    }
+  }
 }
 
 export async function rejectBooking(bookingId: string): Promise<void> {
@@ -287,6 +297,7 @@ export async function submitCleanerRating(payload: CleanerRatingPayload) {
     },
     { merge: false },
   );
+  await updateDoc(bookingRef, { isRated: true, updatedAt: serverTimestamp() });
 }
 
 export async function getBookingDocRef(bookingId: string): Promise<DocumentReference> {

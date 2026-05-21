@@ -30,7 +30,7 @@ import { acceptBookingForCleaner } from "../../services/bookingLifecycleService"
 
 const db = getFirestore(app);
 
-type BookingStatus = "pending" | "assigned" | "accepted" | "rejected" | "completed";
+type BookingStatus = "pending" | "assigned" | "accepted" | "en_route" | "rejected" | "cancelled" | "completed";
 
 type BookingRecord = {
   id: string;
@@ -73,7 +73,9 @@ const statusStyles: Record<BookingStatus, string> = {
   pending: "bg-amber-100 text-amber-700",
   assigned: "bg-sky-100 text-sky-700",
   accepted: "bg-green-100 text-green-700",
+  en_route: "bg-blue-100 text-blue-700",
   rejected: "bg-rose-100 text-rose-700",
+  cancelled: "bg-gray-100 text-gray-500",
   completed: "bg-violet-100 text-violet-700",
 };
 
@@ -81,11 +83,13 @@ const statusLabels: Record<BookingStatus, string> = {
   pending: "Pending",
   assigned: "Assigned",
   accepted: "Accepted",
+  en_route: "En Route",
   rejected: "Rejected",
+  cancelled: "Cancelled",
   completed: "Completed",
 };
 
-const filterTabs: Array<"all" | BookingStatus> = ["all", "pending", "assigned", "accepted", "completed", "rejected"];
+const filterTabs: Array<"all" | BookingStatus> = ["all", "pending", "assigned", "accepted", "en_route", "completed", "rejected", "cancelled"];
 
 function valueToDate(value: unknown): Date | null {
   if (!value) return null;
